@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="sw">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UNS Music — Online Production Hub</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <button id="brandLogo" class="logo-btn" type="button">UNS Music</button>
+      <span id="gatePill" class="pill bad">Gate Locked</span>
+    </div>
+    <div class="controls">
+      <button id="openAdminBtn" type="button">#admin</button>
+      <span>Kikapu: <strong id="cartCount">0</strong></span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-2">
+      <section class="card">
+        <h1>Katalogi &amp; Beats</h1>
+        <div id="catalogList"></div>
+        <div class="stack" style="margin-top:12px;">
+          <div class="muted">Inacheza: <strong id="nowPlaying">Hakuna wimbo uliochaguliwa</strong></div>
+          <audio id="audioPlayer" controls style="width:100%;"></audio>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Kikapu &amp; Vifurushi</h2>
+        <ul id="cartItems"></ul>
+        <div class="tier-head">
+          <strong>Jumla</strong>
+          <strong id="cartTotal">TZS 0</strong>
+        </div>
+        <button id="clearCartBtn" type="button" style="margin-top:8px;">Safisha Kikapu</button>
+        <div style="margin-top:16px;">
+          <h3>Vifurushi vya Wasambazaji</h3>
+          <div id="tiersList"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Boss Auth &amp; Hali ya Ulinzi</h2>
+      <p id="gateMessage" class="muted">Gusa logo mara 5 au fungua #admin ili kukagua session ya Supabase.</p>
+      <form id="bossLoginForm" class="controls">
+        <input id="bossEmail" type="email" placeholder="boss@example.com" required />
+        <input id="bossPassword" type="password" placeholder="Password" required />
+        <button class="btn-primary" type="submit">Ingia (Boss)</button>
+        <button id="bossLogoutBtn" type="button">Toka</button>
+      </form>
+    </section>
+
+    <section id="adminPanel" class="card admin-panel" hidden>
+      <h2>Admin Pricing &amp; Quota Management</h2>
+      <form id="saveTierForm" class="grid-2">
+        <input id="tierId" placeholder="id (mf. starter)" required />
+        <input id="tierName" placeholder="Jina (mf. Starter)" required />
+        <input id="tierMonths" type="number" min="1" value="3" required />
+        <input id="tierQuota" type="number" min="1" value="5" required />
+        <input id="tierPrice" type="number" min="0" value="25000" required />
+        <button class="btn-primary" type="submit">Hifadhi Kifurushi</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Audit Log</h2>
+      <pre id="auditLogBox"></pre>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initApp } from "./src/app.js";
+    initApp();
+  </script>
+</body>
+</html>
